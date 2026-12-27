@@ -29,6 +29,7 @@ public abstract class GameModeMixin {
     @WrapMethod(method = "useItemOn")
     private InteractionResult sdupe$use(ServerPlayer p, Level world, ItemStack stack,
             InteractionHand hand, BlockHitResult hit, Operation<InteractionResult> original) {
+        if (net.minecraft.world.level.block.Block.byItem(stack.getItem()) instanceof net.minecraft.world.level.block.ShulkerBoxBlock) return original.call(p, world, stack, hand, hit);
         return Suppression.run(() -> original.call(p, world, stack, hand, hit),
                 () -> InteractionResult.SUCCESS);
     }
