@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.sdupe.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["BlockStateMixin", "GameModeMixin", "ServerPlayerMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
